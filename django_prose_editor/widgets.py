@@ -3,27 +3,15 @@ import json
 from django import forms
 from django.conf import settings
 from django.core.serializers.json import DjangoJSONEncoder
-from js_asset import JS, importmap, static_lazy
+from js_asset import JS
 
 from django_prose_editor.config import (
     expand_extensions,
     js_from_extensions,
 )
 
-
-importmap.update(
-    {
-        "imports": {
-            "django-prose-editor/editor": static_lazy("django_prose_editor/editor.js"),
-            "django-prose-editor/configurable": static_lazy(
-                "django_prose_editor/configurable.js"
-            ),
-        }
-    }
-)
-
 #: These three module-level variables are somewhat part of the API.
-prose_editor_js = JS("django_prose_editor/editor.js", {"type": "module"})
+prose_editor_js = JS("django_prose_editor/editor.js", {"defer": True})
 prose_editor_base_media = forms.Media(
     css={
         "all": [
@@ -31,19 +19,10 @@ prose_editor_base_media = forms.Media(
             "django_prose_editor/editor.css",
         ]
     },
-    js=[
-        # We don't really need this since editor.js will be loaded
-        # in default.js (or other presets' modules) anyway, but keeping
-        # the tag around helps the browser discover and load this
-        # module a little bit earlier.
-        prose_editor_js,
-    ],
+    js=[prose_editor_js],
 )
 prose_editor_admin_media = (
-    forms.Media(
-        js=[importmap, prose_editor_js]
-    )  # Sneak the importmap into the admin <head>
-    + prose_editor_base_media
+    prose_editor_base_media
     + forms.Media(
         css={
             "all": [
@@ -59,11 +38,11 @@ def prose_editor_presets():
     return getattr(settings, "DJANGO_PROSE_EDITOR_PRESETS", {}) | {
         "default": [
             prose_editor_js,
-            JS("django_prose_editor/default.js", {"type": "module"}),
+            JS("django_prose_editor/default.js", {"defer": True}),
         ],
         "configurable": [
             prose_editor_js,
-            JS("django_prose_editor/configurable.js", {"type": "module"}),
+            JS("django_prose_editor/configurable.js", {"defer": True}),
         ],
     }
 

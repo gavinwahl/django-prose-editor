@@ -112,6 +112,3 @@ function createEditor(textarea, config = null) {
 initializeEditors((textarea) => {
   return createEditor(textarea)
 }, `[${marker}]`)
-
-// Backwards compatibility shim for django-prose-editor < 0.10
-window.DjangoProseEditor = { createEditor }

@@ -18,7 +18,8 @@ async function loadExtensionModules(moduleUrls) {
       return moduleLoadPromises.get(url)
     }
 
-    const loadPromise = import(url)
+    // URL is a runtime value from Django settings, not a build-time dependency
+    const loadPromise = import(/* webpackIgnore: true */ url)
       .then((module) => {
         Object.assign(EXTENSIONS, module)
       })
@@ -106,6 +107,3 @@ function createEditor(textarea, config = null) {
 
 // Initialize all editors with the configurable marker
 initializeEditors(createEditor, `[${marker}]`)
-
-// Export utility functions for external use
-export { createEditor }

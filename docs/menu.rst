@@ -121,7 +121,7 @@ For convenience, there's a ``createMenuFromGroups`` helper that converts a simpl
 
 .. code-block:: javascript
 
-    import { createMenuFromGroups } from "django-prose-editor/menu"
+    const { createMenuFromGroups } = window.DjangoProseEditor
 
     // Define your menu structure using groups
     const menuCreator = createMenuFromGroups([

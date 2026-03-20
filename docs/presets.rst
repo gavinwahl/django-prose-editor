@@ -10,7 +10,7 @@ additional assets to load:
 
     DJANGO_PROSE_EDITOR_PRESETS = {
         "announcements": [
-            JS("prose-editors/announcements.js", {"type": "module"}),
+            JS("prose-editors/announcements.js", {"defer": True}),
         ],
     }
 
@@ -24,17 +24,15 @@ The preset can be selected when instantiating the field:
         sanitize=False,  # The default configuration may be too restrictive.
     )
 
-The editor uses ES modules and importmaps; you can import extensions and
-utilities from the `django-prose-editor/editor` module. The importmap support
-is provided by `django-js-asset
-<https://github.com/matthiask/django-js-asset/>`_, check it's README to learn
-more.
+The editor library is loaded as a UMD bundle that exposes all extensions and
+utilities on ``window.DjangoProseEditor``. Custom preset scripts should use
+``defer`` to ensure they run after the editor is loaded.
 
 Here's the example:
 
 .. code-block:: javascript
 
-    import {
+    const {
       // Always recommended:
       Document, Dropcursor, Gapcursor, Paragraph, HardBreak, Text,
 
@@ -50,7 +48,7 @@ Here's the example:
       // Helper which runs the initialization on page load and when
       // new textareas are added through Django admin inlines:
       initializeEditors,
-    } from "django-prose-editor/editor"
+    } = window.DjangoProseEditor
 
 
     // "announcements" is the name of the preset.

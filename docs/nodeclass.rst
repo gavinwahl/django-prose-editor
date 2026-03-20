@@ -113,7 +113,7 @@ When creating custom presets, you can configure the NodeClass extension in JavaS
 
 .. code-block:: javascript
 
-    import { NodeClass } from "django-prose-editor/editor"
+    const { NodeClass } = window.DjangoProseEditor
 
     // Configuration for nodes and marks
     NodeClass.configure({

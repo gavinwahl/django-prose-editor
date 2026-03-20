@@ -40,7 +40,7 @@ When creating custom presets, you can configure the TextClass extension in JavaS
 
 .. code-block:: javascript
 
-    import { TextClass } from "django-prose-editor/editor"
+    const { TextClass } = window.DjangoProseEditor
 
     // Configure with allowed CSS classes (string format)
     TextClass.configure({

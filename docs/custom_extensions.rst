@@ -191,7 +191,7 @@ minimal example of a custom extension that adds a blue color to bold text:
 .. code-block:: javascript
 
     // myapp/static/myapp/extensions/blue-bold.js
-    import { Mark } from "django-prose-editor/editor"
+    const { Mark } = window.DjangoProseEditor
 
     // Extend the bold mark to make it blue
     export const BlueBold = Mark.create({
